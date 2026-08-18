@@ -21,8 +21,15 @@ export default defineContentScript({
       return false;
     });
 
-    // 轻量划选悬浮按钮
-    injectFloatingButton();
+    // 读取划选悬浮按钮配置；启用时才注入（开关变化后刷新页面即生效）
+    try {
+      chrome.runtime.sendMessage({ cmd: 'getFabConfig' }, (resp: any) => {
+        const enabled = !!(resp && resp.enabled);
+        if (enabled) injectFloatingButton();
+      });
+    } catch {
+      injectFloatingButton();
+    }
   },
 });
 

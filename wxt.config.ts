@@ -7,7 +7,7 @@ export default defineConfig({
   manifest: {
     name: 'flomo 随手记',
     description: 'flomo 随手记（多笔记 + 同步队列 + Pro API），快速摘抄记录笔记并一键同步到flomo',
-    version: '1.4.6',
+    version: '1.4.7',
     icons: {
       16: 'icon/16.png',
       32: 'icon/32.png',

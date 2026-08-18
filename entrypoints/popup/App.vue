@@ -37,6 +37,8 @@ const donateUrl = chrome.runtime.getURL('donate.jpg');
 const proConfig = ref<{ enabled: boolean; apiUrl: string }>({ enabled: false, apiUrl: '' });
 const proUsage = ref<{ date: string; count: number }>({ date: '', count: 0 });
 const proDailyLimit = 100;
+const fabConfig = ref<{ enabled: boolean }>({ enabled: true });
+const showFabPanel = ref(false);
 
 function send<T = unknown>(cmd: string, data?: unknown): Promise<T> {
   return chrome.runtime.sendMessage({ cmd, data });
@@ -151,6 +153,19 @@ function onStorageChanged(changes: Record<string, chrome.storage.StorageChange>,
   if (area === 'local' && (changes['flomo-pro-config'] || changes['flomo-pro-usage'])) {
     loadProStatus();
   }
+  if (area === 'local' && changes['flomo-fab-config']) {
+    loadFabConfig();
+  }
+}
+
+async function loadFabConfig() {
+  const r = await send<{ enabled: boolean }>('getFabConfig');
+  if (r) fabConfig.value = r;
+}
+
+async function onToggleFab(enabled: boolean) {
+  fabConfig.value.enabled = enabled;
+  await send('setFabConfig', { enabled });
 }
 
 async function loadProStatus() {
@@ -182,6 +197,7 @@ const proUsagePercent = computed(() => Math.min(100, Math.round((proUsage.value.
 onMounted(() => {
   loadNotes();
   loadProStatus();
+  loadFabConfig();
   chrome.storage.onChanged.addListener(onStorageChanged);
 });
 
@@ -195,11 +211,20 @@ onUnmounted(() => {
     <h1>Flomo 随手记</h1>
     <div class="header-right">
       <span class="pro-badge" title="Pro">PRO</span>
-      <button class="icon-btn" :title="showPro ? '收起 Pro 配置' : 'Pro 配置'" @click="showPro = !showPro">⚙</button>
+      <button class="icon-btn" :title="showFabPanel ? '收起使用配置' : '使用配置'" @click="showFabPanel = !showFabPanel">⚙</button>
     </div>
   </header>
 
-  <section v-if="showPro" class="pro-panel">
+  <section v-if="showFabPanel" class="fab-panel">
+    <h3>使用配置</h3>
+    <div class="fab-row">
+      <label class="fab-label">
+        <input type="checkbox" :checked="fabConfig.enabled" @change="onToggleFab(($event.target as HTMLInputElement).checked)" />
+        <span>划选悬浮按钮（+）</span>
+      </label>
+      <span class="fab-tip">关闭后网页选中文字不再显示 + 按钮，刷新页面即生效</span>
+    </div>
+    <div class="fab-divider"></div>
     <div class="pro-row">
       <label class="pro-label">
         <input type="checkbox" v-model="proConfig.enabled" />
@@ -374,6 +399,43 @@ onUnmounted(() => {
   background: var(--bg-soft);
   border-bottom: 1px solid var(--border);
   font-size: 12px;
+}
+.fab-panel {
+  padding: 10px 14px 12px;
+  background: var(--bg-soft);
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+}
+.fab-panel h3 {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+.fab-row {
+  margin-bottom: 8px;
+}
+.fab-label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  user-select: none;
+}
+.fab-label input {
+  accent-color: var(--brand);
+}
+.fab-tip {
+  display: block;
+  color: var(--text-2);
+  font-size: 11px;
+  margin-top: 4px;
+  line-height: 1.4;
+}
+.fab-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 10px 0;
 }
 .pro-row {
   margin-bottom: 8px;

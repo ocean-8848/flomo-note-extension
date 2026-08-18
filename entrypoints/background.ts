@@ -14,10 +14,15 @@ export default defineBackground(() => {
   const PRO_CONFIG_KEY = 'flomo-pro-config';
   const PRO_USAGE_KEY = 'flomo-pro-usage';
   const PRO_DAILY_LIMIT = 100;
+  const FAB_CONFIG_KEY = 'flomo-fab-config';
 
   interface ProConfig {
     enabled: boolean;
     apiUrl: string;
+  }
+
+  interface FabConfig {
+    enabled: boolean;
   }
 
   interface ProUsage {
@@ -241,6 +246,20 @@ export default defineBackground(() => {
 
   async function setProConfig(cfg: ProConfig): Promise<void> {
     await chrome.storage.local.set({ [PRO_CONFIG_KEY]: cfg });
+  }
+
+  // ---------- 划选悬浮按钮（+）配置 ----------
+  async function getFabConfig(): Promise<FabConfig> {
+    const r = await chrome.storage.local.get(FAB_CONFIG_KEY);
+    const cfg = r[FAB_CONFIG_KEY];
+    // 默认启用，保持原有行为
+    return cfg && typeof cfg === 'object' && typeof cfg.enabled === 'boolean'
+      ? { enabled: cfg.enabled }
+      : { enabled: true };
+  }
+
+  async function setFabConfig(cfg: FabConfig): Promise<void> {
+    await chrome.storage.local.set({ [FAB_CONFIG_KEY]: { enabled: !!cfg.enabled } });
   }
 
   function todayKey(): string {
@@ -508,6 +527,16 @@ export default defineBackground(() => {
             const cfg = await getProConfig();
             const usage = await getProUsage();
             return { config: cfg, usage, dailyLimit: PRO_DAILY_LIMIT };
+          })()
+        );
+      case 'getFabConfig':
+        return respond(getFabConfig());
+      case 'setFabConfig':
+        return respond(
+          (async () => {
+            const cfg = msg.data || {};
+            await setFabConfig({ enabled: !!cfg.enabled });
+            return await getFabConfig();
           })()
         );
       default:

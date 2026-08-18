@@ -12,6 +12,7 @@ flomo Notes is a Chrome extension for quickly capturing notes and syncing them t
 - **Sync status**: view pending, syncing, synced, and failed states with timestamps and retry support.
 - **Tags**: use tags such as `#工作` directly in note content.
 - **Webpage capture**: send selected webpage text to the note list through the context menu or keyboard shortcut.
+- **Selection floating button**: a `+` button appears next to selected text on any webpage. Click it to save the selection to the note list. This button can be turned on or off in the popup's **使用配置** panel (the context menu and keyboard shortcut remain available when the button is off).
 - **Local-first storage**: notes remain available locally when synchronization fails.
 - **Standard mode**: sync through an open, logged-in `v.flomoapp.com` tab.
 - **Pro API mode**: optionally configure a flomo Pro API URL for direct Markdown synchronization.
@@ -22,7 +23,7 @@ flomo Notes is a Chrome extension for quickly capturing notes and syncing them t
 
 Download the latest Release package from GitHub:
 
-[Download flomo-notes-extension-1.4.6.zip](https://github.com/Keybird0/flomo-notes-extension/releases/download/v1.4.6/flomo-notes-extension-1.4.6.zip)
+[Download flomo-notes-extension-1.4.7.zip](https://github.com/Keybird0/flomo-notes-extension/releases/download/v1.4.7/flomo-notes-extension-1.4.7.zip)
 
 You can also open the [Release page](https://github.com/Keybird0/flomo-notes-extension/releases) and choose the latest `flomo-notes-extension-*.zip` asset.
 
@@ -47,14 +48,16 @@ Extract the downloaded ZIP file to a local folder. Keep the folder in place beca
 
 ### 5. Use Pro API synchronization (optional)
 
-1. Click the `PRO` icon in the top-right corner of the popup.
-2. Enable Pro mode.
+1. Click the ⚙ icon in the top-right corner of the popup to open the **使用配置** panel.
+2. Enable Pro mode in the Pro section.
 3. Enter your flomo Pro API URL.
-4. Save the configuration and click **同步** to send notes.
+4. Click **保存配置**, then click **同步** to send notes.
 
 ### 6. Capture text from webpages
 
 Select text on any webpage, then use the context menu item **发送选中内容到 Flomo 随手记**. The keyboard shortcut is shown in the popup's **使用说明** section and can be changed at `chrome://extensions/shortcuts`.
+
+To disable the floating `+` button that appears next to selected text, uncheck it in the **使用配置** panel (takes effect after the page is reloaded).
 
 ## Project structure
 
