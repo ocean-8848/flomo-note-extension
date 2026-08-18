@@ -2,7 +2,7 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
-flomo Notes is a Chrome extension for quickly capturing notes and syncing them to flomo. Current version: **v1.4.6**.
+flomo Notes is a Chrome extension for quickly capturing notes and syncing them to flomo.
 
 ## Current features
 
@@ -15,7 +15,6 @@ flomo Notes is a Chrome extension for quickly capturing notes and syncing them t
 - **Local-first storage**: notes remain available locally when synchronization fails.
 - **Standard mode**: sync through an open, logged-in `v.flomoapp.com` tab.
 - **Pro API mode**: optionally configure a flomo Pro API URL for direct Markdown synchronization.
-- **Donation support**: the popup includes a collapsible 「打赏作者」 section.
 
 ## Installation and usage
 
@@ -81,3 +80,11 @@ public/
 - Pro API synchronization requires a valid flomo Pro API URL and an eligible flomo account.
 - Notes are stored locally; failed notes can be retried from the popup.
 - The extension currently provides one-way syncing to flomo. It does not pull notes from flomo or provide multi-device history.
+
+## Donate / 以资鼓励
+
+If this extension is helpful to you, consider showing your support by donating to the author.
+
+![Donation QR code](public/donate.jpg)
+
+Scan with WeChat or Alipay to support. Thank you for your encouragement.
