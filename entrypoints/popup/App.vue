@@ -241,6 +241,7 @@ onUnmounted(() => {
       <button class="icon-btn" :title="showFabPanel ? '收起使用配置' : '使用配置'" @click="showFabPanel = !showFabPanel">⚙</button>
     </div>
   </header>
+  <p class="unofficial-note">第三方非官方工具，与 flomo 官方无隶属、授权或背书关系。</p>
 
   <section v-if="showFabPanel" class="fab-panel">
     <h3>使用配置</h3>
@@ -411,6 +412,12 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   gap: 6px;
+}
+.unofficial-note {
+  margin: 0 14px 8px;
+  color: var(--text-2);
+  font-size: 10px;
+  line-height: 1.4;
 }
 .icon-btn {
   border: none;

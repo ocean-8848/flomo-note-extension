@@ -2,7 +2,11 @@
 
 [English](README.en.md) | [简体中文](README.md)
 
-flomo 随手记是一款用于快速摘抄记录笔记并同步到 flomo 的 Chrome 扩展。
+flomo 随手记是一款用于快速摘抄记录笔记并同步到 flomo 的第三方非官方 Chrome 扩展。
+
+> 本项目与 flomo 官方无隶属、授权或背书关系。笔记仅会在用户主动操作后保存或同步。
+
+[隐私政策](https://github.com/Keybird0/flomo-note-extension/blob/main/privacy-policy.html)
 
 ## 当前功能
 
@@ -23,7 +27,7 @@ flomo 随手记是一款用于快速摘抄记录笔记并同步到 flomo 的 Chr
 
 从 GitHub 下载最新 Release 安装包：
 
-[下载 flomo-note-extension-1.4.8.zip](https://github.com/Keybird0/flomo-note-extension/releases/download/v1.4.8/flomo-note-extension-1.4.8.zip)
+[下载 flomo-note-extension-1.0.0.zip](https://github.com/Keybird0/flomo-note-extension/releases/download/v1.0.0/flomo-note-extension-1.0.0.zip)
 
 也可以打开 [Release 页面](https://github.com/Keybird0/flomo-note-extension/releases)，选择最新的 `flomo-note-extension-*.zip` 附件。
 
