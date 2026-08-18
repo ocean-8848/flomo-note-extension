@@ -2,7 +2,7 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
-flomo 随手记是一款用于快速摘抄记录笔记并同步到 flomo 的 Chrome 扩展。当前版本：**v1.4.6**。
+flomo 随手记是一款用于快速摘抄记录笔记并同步到 flomo 的 Chrome 扩展。
 
 ## 当前功能
 
