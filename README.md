@@ -23,9 +23,9 @@ flomo 随手记是一款用于快速摘抄记录笔记并同步到 flomo 的 Chr
 
 从 GitHub 下载最新 Release 安装包：
 
-[下载 flomo-notes-extension-1.4.8.zip](https://github.com/Keybird0/flomo-notes-extension/releases/download/v1.4.8/flomo-notes-extension-1.4.8.zip)
+[下载 flomo-note-extension-1.4.8.zip](https://github.com/Keybird0/flomo-note-extension/releases/download/v1.4.8/flomo-note-extension-1.4.8.zip)
 
-也可以打开 [Release 页面](https://github.com/Keybird0/flomo-notes-extension/releases)，选择最新的 `flomo-notes-extension-*.zip` 附件。
+也可以打开 [Release 页面](https://github.com/Keybird0/flomo-note-extension/releases)，选择最新的 `flomo-note-extension-*.zip` 附件。
 
 ### 2. 解压安装包
 

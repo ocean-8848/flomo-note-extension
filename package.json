@@ -1,5 +1,5 @@
 {
-  "name": "flomo-notes-extension",
+  "name": "flomo-note-extension",
   "description": "flomo 随手记（多笔记 + 同步队列）· 个人二开版 v1.3",
   "version": "1.3.0",
   "private": true,

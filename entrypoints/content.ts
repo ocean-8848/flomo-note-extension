@@ -1,4 +1,4 @@
-// ===== flomo-notes-extension v1.3 content script =====
+// ===== flomo-note-extension v1.3 content script =====
 // 职责：为快捷键路径提供 getSelection；同时注入一个轻量划选悬浮按钮
 export default defineContentScript({
   matches: ['*://*/*'],

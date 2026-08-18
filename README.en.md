@@ -23,9 +23,9 @@ flomo Notes is a Chrome extension for quickly capturing notes and syncing them t
 
 Download the latest Release package from GitHub:
 
-[Download flomo-notes-extension-1.4.8.zip](https://github.com/Keybird0/flomo-notes-extension/releases/download/v1.4.8/flomo-notes-extension-1.4.8.zip)
+[Download flomo-note-extension-1.4.8.zip](https://github.com/Keybird0/flomo-note-extension/releases/download/v1.4.8/flomo-note-extension-1.4.8.zip)
 
-You can also open the [Release page](https://github.com/Keybird0/flomo-notes-extension/releases) and choose the latest `flomo-notes-extension-*.zip` asset.
+You can also open the [Release page](https://github.com/Keybird0/flomo-note-extension/releases) and choose the latest `flomo-note-extension-*.zip` asset.
 
 ### 2. Extract the package
 

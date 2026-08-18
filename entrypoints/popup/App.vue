@@ -151,7 +151,7 @@ const statusTime = (n: Note) => {
 };
 
 function onStorageChanged(changes: Record<string, chrome.storage.StorageChange>, area: string) {
-  if (area === 'local' && changes['flomo-notes']) {
+  if (area === 'local' && changes['flomo-note']) {
     loadNotes();
   }
   if (area === 'local' && (changes['flomo-pro-config'] || changes['flomo-pro-usage'])) {

@@ -1,4 +1,4 @@
-// ===== flomo-notes-extension v1.3 background =====
+// ===== flomo-note-extension v1.3 background =====
 // 职责：笔记 store（chrome.storage）、同步队列、消息路由、右键菜单 + 快捷键
 // 复用 minified flomoapp.js（v.flomoapp.com DOM 自动化），命令协议：
 //   发送 {cmd:'flomoPing'}          -> {cmd:'flomoPingRes', ok:true, data:'ready'}
@@ -6,7 +6,7 @@
 //   发送 {cmd:'getTags'}            -> {cmd:'getTagsRes', ok:true, data:string[]}
 
 export default defineBackground(() => {
-  const NOTES_KEY = 'flomo-notes';
+  const NOTES_KEY = 'flomo-note';
   const FLOMO_MATCH = 'https://v.flomoapp.com/*';
   const MENU_ID = 'send-selection-to-flomo';
   const COMMAND_ID = 'send-selection';
