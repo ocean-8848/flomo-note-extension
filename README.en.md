@@ -81,10 +81,10 @@ public/
 - Notes are stored locally; failed notes can be retried from the popup.
 - The extension currently provides one-way syncing to flomo. It does not pull notes from flomo or provide multi-device history.
 
-## Donate / 以资鼓励
+## Donate
 
 If this extension is helpful to you, consider showing your support by donating to the author.
 
-![Donation QR code](public/donate.jpg)
+<img src="public/donate.jpg" alt="Donation QR code" width="240" />
 
 Scan with WeChat or Alipay to support. Thank you for your encouragement.
