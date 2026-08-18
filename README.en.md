@@ -6,7 +6,7 @@ flomo Notes is an unofficial third-party Chrome extension for quickly capturing 
 
 > This project is not affiliated with, authorized by, or endorsed by flomo. Notes are saved or synced only after a user action.
 
-[Privacy Policy](https://github.com/Keybird0/flomo-note-extension/blob/main/privacy-policy.html)
+[Privacy Policy](https://github.com/ocean-8848/flomo-note-extension/blob/main/privacy-policy.html)
 
 ## Current features
 
@@ -27,9 +27,9 @@ flomo Notes is an unofficial third-party Chrome extension for quickly capturing 
 
 Download the latest Release package from GitHub:
 
-[Download flomo-note-extension-1.0.0.zip](https://github.com/Keybird0/flomo-note-extension/releases/download/v1.0.0/flomo-note-extension-1.0.0.zip)
+[Download flomo-note-extension-1.0.0.zip](https://github.com/ocean-8848/flomo-note-extension/releases/download/v1.0.0/flomo-note-extension-1.0.0.zip)
 
-You can also open the [Release page](https://github.com/Keybird0/flomo-note-extension/releases) and choose the latest `flomo-note-extension-*.zip` asset.
+You can also open the [Release page](https://github.com/ocean-8848/flomo-note-extension/releases) and choose the latest `flomo-note-extension-*.zip` asset.
 
 ### 2. Extract the package
 
