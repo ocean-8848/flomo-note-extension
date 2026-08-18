@@ -85,6 +85,6 @@ public/
 
 如果这个扩展对你有帮助，欢迎以资鼓励，给作者众筹充个会员，支持继续开发与维护。
 
-<img src="public/donate.jpg" alt="打赏二维码" width="240" />
+<img src="public/donate.jpg" alt="打赏二维码" width="480" />
 
 微信 / 支付宝 扫码支持，感谢你的鼓励。

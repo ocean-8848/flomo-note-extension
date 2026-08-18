@@ -85,6 +85,6 @@ public/
 
 If this extension is helpful to you, consider showing your support by donating to the author.
 
-<img src="public/donate.jpg" alt="Donation QR code" width="240" />
+<img src="public/donate.jpg" alt="Donation QR code" width="480" />
 
 Scan with WeChat or Alipay to support. Thank you for your encouragement.
