@@ -15,6 +15,7 @@ export default defineBackground(() => {
   const PRO_USAGE_KEY = 'flomo-pro-usage';
   const PRO_DAILY_LIMIT = 100;
   const FAB_CONFIG_KEY = 'flomo-fab-config';
+  const DEFAULT_TAG_CONFIG_KEY = 'flomo-default-tag-config';
 
   interface ProConfig {
     enabled: boolean;
@@ -24,6 +25,12 @@ export default defineBackground(() => {
   interface FabConfig {
     enabled: boolean;
   }
+
+  interface DefaultTagConfig {
+    tag: string;
+  }
+
+  const DEFAULT_TAG_FALLBACK = '#随手记 ';
 
   interface ProUsage {
     date: string;
@@ -260,6 +267,22 @@ export default defineBackground(() => {
 
   async function setFabConfig(cfg: FabConfig): Promise<void> {
     await chrome.storage.local.set({ [FAB_CONFIG_KEY]: { enabled: !!cfg.enabled } });
+  }
+
+  // ---------- 默认标签配置 ----------
+  async function getDefaultTag(): Promise<DefaultTagConfig> {
+    const r = await chrome.storage.local.get(DEFAULT_TAG_CONFIG_KEY);
+    const cfg = r[DEFAULT_TAG_CONFIG_KEY];
+    return cfg && typeof cfg === 'object' && typeof cfg.tag === 'string'
+      ? { tag: cfg.tag }
+      : { tag: DEFAULT_TAG_FALLBACK };
+  }
+
+  async function setDefaultTag(cfg: DefaultTagConfig): Promise<void> {
+    let tag = (cfg.tag || '').trim();
+    if (!tag) tag = DEFAULT_TAG_FALLBACK;
+    if (!tag.startsWith('#')) tag = '#' + tag;
+    await chrome.storage.local.set({ [DEFAULT_TAG_CONFIG_KEY]: { tag } });
   }
 
   function todayKey(): string {
@@ -537,6 +560,16 @@ export default defineBackground(() => {
             const cfg = msg.data || {};
             await setFabConfig({ enabled: !!cfg.enabled });
             return await getFabConfig();
+          })()
+        );
+      case 'getDefaultTag':
+        return respond(getDefaultTag());
+      case 'setDefaultTag':
+        return respond(
+          (async () => {
+            const cfg = msg.data || {};
+            await setDefaultTag({ tag: cfg.tag });
+            return await getDefaultTag();
           })()
         );
       default:

@@ -7,7 +7,7 @@ flomo Notes is a Chrome extension for quickly capturing notes and syncing them t
 ## Current features
 
 - **Multiple notes**: save and manage multiple local notes in the popup.
-- **Default tag**: new notes start with `#随手记`.
+- **Default tag**: new notes start with `#随手记`. The tag can be changed in the popup's **使用配置** panel.
 - **Sync queue**: sync one note or all pending notes.
 - **Sync status**: view pending, syncing, synced, and failed states with timestamps and retry support.
 - **Tags**: use tags such as `#工作` directly in note content.
@@ -23,7 +23,7 @@ flomo Notes is a Chrome extension for quickly capturing notes and syncing them t
 
 Download the latest Release package from GitHub:
 
-[Download flomo-notes-extension-1.4.7.zip](https://github.com/Keybird0/flomo-notes-extension/releases/download/v1.4.7/flomo-notes-extension-1.4.7.zip)
+[Download flomo-notes-extension-1.4.8.zip](https://github.com/Keybird0/flomo-notes-extension/releases/download/v1.4.8/flomo-notes-extension-1.4.8.zip)
 
 You can also open the [Release page](https://github.com/Keybird0/flomo-notes-extension/releases) and choose the latest `flomo-notes-extension-*.zip` asset.
 

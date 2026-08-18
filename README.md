@@ -7,7 +7,7 @@ flomo 随手记是一款用于快速摘抄记录笔记并同步到 flomo 的 Chr
 ## 当前功能
 
 - **多笔记管理**：在弹窗中保存和管理多条本地笔记。
-- **默认标签**：新笔记默认以 `#随手记` 开头。
+- **默认标签**：新笔记默认以 `#随手记` 开头，可在弹窗「使用配置」中修改为任意标签。
 - **同步队列**：支持单条同步和批量同步待同步笔记。
 - **同步状态**：显示待同步、同步中、已同步和失败状态，并提供时间和重试支持。
 - **标签支持**：可在笔记内容中直接使用 `#工作` 等标签。
@@ -23,7 +23,7 @@ flomo 随手记是一款用于快速摘抄记录笔记并同步到 flomo 的 Chr
 
 从 GitHub 下载最新 Release 安装包：
 
-[下载 flomo-notes-extension-1.4.7.zip](https://github.com/Keybird0/flomo-notes-extension/releases/download/v1.4.7/flomo-notes-extension-1.4.7.zip)
+[下载 flomo-notes-extension-1.4.8.zip](https://github.com/Keybird0/flomo-notes-extension/releases/download/v1.4.8/flomo-notes-extension-1.4.8.zip)
 
 也可以打开 [Release 页面](https://github.com/Keybird0/flomo-notes-extension/releases)，选择最新的 `flomo-notes-extension-*.zip` 附件。
 

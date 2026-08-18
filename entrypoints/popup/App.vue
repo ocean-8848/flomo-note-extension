@@ -19,13 +19,15 @@ interface Note {
 }
 
 const notes = ref<Note[]>([]);
-const DEFAULT_TAG = '#随手记 ';
-const input = ref(DEFAULT_TAG);
+const DEFAULT_TAG_FALLBACK = '#随手记 ';
+const defaultTag = ref(DEFAULT_TAG_FALLBACK);
+const input = ref(defaultTag.value);
 
 function onInputFocus(e: FocusEvent) {
   const el = e.target as HTMLTextAreaElement;
-  if (el.value === DEFAULT_TAG) {
-    el.setSelectionRange(DEFAULT_TAG.length, DEFAULT_TAG.length);
+  if (el.value === defaultTag.value) {
+    const len = defaultTag.value.length;
+    el.setSelectionRange(len, len);
   }
 }
 const busy = ref(false);
@@ -39,6 +41,8 @@ const proUsage = ref<{ date: string; count: number }>({ date: '', count: 0 });
 const proDailyLimit = 100;
 const fabConfig = ref<{ enabled: boolean }>({ enabled: true });
 const showFabPanel = ref(false);
+const defaultTagInput = ref(DEFAULT_TAG_FALLBACK);
+let defaultTagLoaded = false;
 
 function send<T = unknown>(cmd: string, data?: unknown): Promise<T> {
   return chrome.runtime.sendMessage({ cmd, data });
@@ -57,11 +61,11 @@ function fmtTime(ts?: number): string {
 
 async function onSave(andSync = false) {
   const content = input.value.trim();
-  if (!content || content === DEFAULT_TAG.trim()) return;
+  if (!content || content === defaultTag.value.trim()) return;
   busy.value = true;
   try {
     const note = await send<Note>('saveNote', { content });
-    input.value = DEFAULT_TAG;
+    input.value = defaultTag.value;
     await loadNotes();
     if (andSync && note?.id) {
       await onSync(note.id);
@@ -119,7 +123,7 @@ function onEdit(note: Note) {
 
 const pendingCount = computed(() => notes.value.filter((n) => n.status === 'pending' || n.status === 'failed').length);
 
-const hasContent = computed(() => input.value.trim() !== '' && input.value.trim() !== DEFAULT_TAG.trim());
+const hasContent = computed(() => input.value.trim() !== '' && input.value.trim() !== defaultTag.value.trim());
 
 const statusLabel = (n: Note) => {
   switch (n.status) {
@@ -156,6 +160,9 @@ function onStorageChanged(changes: Record<string, chrome.storage.StorageChange>,
   if (area === 'local' && changes['flomo-fab-config']) {
     loadFabConfig();
   }
+  if (area === 'local' && changes['flomo-default-tag-config']) {
+    loadDefaultTag();
+  }
 }
 
 async function loadFabConfig() {
@@ -166,6 +173,26 @@ async function loadFabConfig() {
 async function onToggleFab(enabled: boolean) {
   fabConfig.value.enabled = enabled;
   await send('setFabConfig', { enabled });
+}
+
+async function loadDefaultTag() {
+  const r = await send<{ tag: string }>('getDefaultTag');
+  const tag = r && typeof r.tag === 'string' && r.tag.trim() ? r.tag : DEFAULT_TAG_FALLBACK;
+  defaultTag.value = tag;
+  defaultTagInput.value = tag;
+  if (!defaultTagLoaded) {
+    input.value = tag;
+    defaultTagLoaded = true;
+  }
+}
+
+async function onSaveDefaultTag() {
+  let tag = (defaultTagInput.value || '').trim();
+  if (!tag) tag = DEFAULT_TAG_FALLBACK;
+  if (!tag.startsWith('#')) tag = '#' + tag;
+  defaultTagInput.value = tag;
+  await send('setDefaultTag', { tag });
+  await loadDefaultTag();
 }
 
 async function loadProStatus() {
@@ -198,6 +225,7 @@ onMounted(() => {
   loadNotes();
   loadProStatus();
   loadFabConfig();
+  loadDefaultTag();
   chrome.storage.onChanged.addListener(onStorageChanged);
 });
 
@@ -210,7 +238,6 @@ onUnmounted(() => {
   <header class="header">
     <h1>Flomo 随手记</h1>
     <div class="header-right">
-      <span class="pro-badge" title="Pro">PRO</span>
       <button class="icon-btn" :title="showFabPanel ? '收起使用配置' : '使用配置'" @click="showFabPanel = !showFabPanel">⚙</button>
     </div>
   </header>
@@ -222,7 +249,23 @@ onUnmounted(() => {
         <input type="checkbox" :checked="fabConfig.enabled" @change="onToggleFab(($event.target as HTMLInputElement).checked)" />
         <span>划选悬浮按钮（+）</span>
       </label>
-      <span class="fab-tip">关闭后网页选中文字不再显示 + 按钮，刷新页面即生效</span>
+      <span class="fab-tip">关闭后网页选中文字不再显示 + 按钮（右键菜单和快捷键仍可用），刷新页面即生效</span>
+    </div>
+    <div class="fab-row">
+      <label class="fab-field">
+        <span>默认标签</span>
+        <input
+          type="text"
+          v-model="defaultTagInput"
+          placeholder="#随手记"
+          spellcheck="false"
+          maxlength="64"
+        />
+      </label>
+      <span class="fab-tip">新输入框将自动填入此标签（需以 # 开头）。保存配置后新开输入框生效</span>
+      <div class="fab-actions">
+        <button class="btn primary" @click="onSaveDefaultTag">保存标签</button>
+      </div>
     </div>
     <div class="fab-divider"></div>
     <div class="pro-row">
@@ -292,14 +335,16 @@ onUnmounted(() => {
   <section v-if="showGuide" class="guide">
     <h3>使用说明</h3>
     <ol>
-      <li><strong>普通模式</strong>：先打开并登录 <a href="https://v.flomoapp.com/" target="_blank">v.flomoapp.com</a>，保持标签页打开（扩展通过该网页保存，<strong>无需会员</strong>）</li>
-      <li><strong>Pro 模式</strong>：在右上 <span class="pro-badge inline">PRO</span> 配 API URL，免登录直发 Markdown（需 flomo Pro 会员，<strong>每日 100 条</strong>）</li>
-      <li>上方输入笔记 → <strong>保存</strong>入列表，或 <strong>同步 ⤴</strong> 直接保存到 Flomo</li>
-      <li>列表单条可单独「同步」/「删除」；右上「清空全部」/「同步全部」批量操作</li>
-      <li>支持 <code>#标签</code> 解析（flomo 自动识别）</li>
-      <li>任意网页选中文字 → 右键「发送选中内容到 Flomo 随手记」</li>
-      <li>或快捷键 <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>（Mac: <kbd>⌥</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>）<span class="guide-tip">可在 chrome://extensions/shortcuts 改成不冲突的键</span></li>
-      <li>「清空全部」清空所有本地笔记（<strong>不可恢复</strong>）</li>
+      <li><strong>普通模式</strong>：先打开并登录 <a href="https://v.flomoapp.com/" target="_blank">v.flomoapp.com</a>，保持标签页打开；扩展通过该网页保存笔记，<strong>无需 flomo 会员</strong>。</li>
+      <li><strong>Pro 模式</strong>：点击右上 ⚙ 打开「使用配置」面板，启用并填写 flomo Pro API URL，可免登录直发 Markdown（需 flomo Pro 会员，<strong>每日 100 条</strong>）。</li>
+      <li><strong>输入笔记</strong>：输入框已预填默认标签（可在「使用配置」修改），光标自动定位到标签末尾，直接在后面打字即可。</li>
+      <li><strong>保存与同步</strong>：点击 <strong>保存</strong> 仅加入本地列表；点击 <strong>同步 ⤴</strong> 直接保存到 Flomo。</li>
+      <li><strong>批量操作</strong>：列表上方「同步全部」处理所有待同步笔记，「清空全部」清空本地笔记（<strong>不可恢复</strong>，请先确认已同步）。</li>
+      <li><strong>标签</strong>：内容中支持 <code>#标签</code>（flomo 自动识别）。</li>
+      <li><strong>网页摘抄</strong>：任意网页选中文字，使用右键菜单「发送选中内容到 Flomo 随手记」，或快捷键 <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>（Mac：<kbd>⌥</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>），可在 <code>chrome://extensions/shortcuts</code> 修改。</li>
+      <li><strong>划选悬浮按钮（+）</strong>：网页选中文字时弹出 + 按钮，点击即保存。无需时可在「使用配置」中关闭（<strong>刷新页面后生效</strong>）。</li>
+      <li><strong>打赏作者</strong>：点击输入框旁「打赏作者 ▼」展开，显示微信 / 支付宝二维码，欢迎鼓励支持。</li>
+      <li><strong>状态说明</strong>：列表中每条笔记显示同步状态——「待同步 / 同步中 / 已同步 / 失败」；失败可点单条「同步」重试，悬停查看错误。</li>
     </ol>
     <div class="guide-legend">
       <strong>状态：</strong>
@@ -431,6 +476,33 @@ onUnmounted(() => {
   font-size: 11px;
   margin-top: 4px;
   line-height: 1.4;
+}
+.fab-field {
+  display: block;
+}
+.fab-field span {
+  display: block;
+  color: var(--text-2);
+  font-size: 11px;
+  margin-bottom: 3px;
+}
+.fab-field input {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 5px 8px;
+  font-size: 12px;
+  outline: none;
+  background: #fff;
+  color: var(--text);
+}
+.fab-field input:focus {
+  border-color: var(--brand);
+}
+.fab-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 6px;
 }
 .fab-divider {
   height: 1px;
