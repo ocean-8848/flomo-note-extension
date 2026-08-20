@@ -27,9 +27,9 @@ flomo Notes is an unofficial third-party Chrome extension for quickly capturing 
 
 Download the latest Release package from GitHub:
 
-[Download flomo-note-extension-1.0.0.zip](https://github.com/ocean-8848/flomo-note-extension/releases/download/v1.0.0/flomo-note-extension-1.0.0.zip)
+[Download flomo-note-extension-1.0.1-chrome.zip](https://github.com/Keybird0/flomo-note-extension/releases/download/v1.0.1/flomo-note-extension-1.0.1-chrome.zip)
 
-You can also open the [Release page](https://github.com/ocean-8848/flomo-note-extension/releases) and choose the latest `flomo-note-extension-*.zip` asset.
+You can also open the [Release page](https://github.com/Keybird0/flomo-note-extension/releases) and choose the latest `flomo-note-extension-*.zip` asset.
 
 ### 2. Extract the package
 

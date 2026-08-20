@@ -7,7 +7,7 @@ export default defineConfig({
   manifest: {
     name: 'flomo 随手记',
     description: '第三方非官方 flomo 工具：快速摘录网页文字、本地管理笔记，并按需同步到你的 flomo 账号。与 flomo 官方无隶属、授权或背书关系。',
-    version: '1.0.0',
+    version: '1.0.1',
     icons: {
       16: 'icon/16.png',
       32: 'icon/32.png',

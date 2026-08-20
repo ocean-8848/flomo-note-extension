@@ -24,6 +24,8 @@ export default defineBackground(() => {
 
   interface FabConfig {
     enabled: boolean;
+    side: 'left' | 'right';
+    top: number;
   }
 
   interface DefaultTagConfig {
@@ -259,14 +261,32 @@ export default defineBackground(() => {
   async function getFabConfig(): Promise<FabConfig> {
     const r = await chrome.storage.local.get(FAB_CONFIG_KEY);
     const cfg = r[FAB_CONFIG_KEY];
-    // 默认启用，保持原有行为
-    return cfg && typeof cfg === 'object' && typeof cfg.enabled === 'boolean'
-      ? { enabled: cfg.enabled }
-      : { enabled: true };
+    const side = cfg && typeof cfg === 'object' && (cfg.side === 'left' || cfg.side === 'right')
+      ? cfg.side
+      : 'right';
+    const top = cfg && typeof cfg === 'object' && typeof cfg.top === 'number' && Number.isFinite(cfg.top)
+      ? Math.min(92, Math.max(8, cfg.top))
+      : 50;
+    return {
+      enabled: !(cfg && typeof cfg === 'object' && cfg.enabled === false),
+      side,
+      top,
+    };
   }
 
-  async function setFabConfig(cfg: FabConfig): Promise<void> {
-    await chrome.storage.local.set({ [FAB_CONFIG_KEY]: { enabled: !!cfg.enabled } });
+  async function setFabConfig(cfg: Partial<FabConfig>): Promise<void> {
+    const current = await getFabConfig();
+    const side = cfg.side === 'left' || cfg.side === 'right' ? cfg.side : current.side;
+    const top = typeof cfg.top === 'number' && Number.isFinite(cfg.top)
+      ? Math.min(92, Math.max(8, cfg.top))
+      : current.top;
+    await chrome.storage.local.set({
+      [FAB_CONFIG_KEY]: {
+        enabled: typeof cfg.enabled === 'boolean' ? cfg.enabled : current.enabled,
+        side,
+        top,
+      },
+    });
   }
 
   // ---------- 默认标签配置 ----------
@@ -558,7 +578,11 @@ export default defineBackground(() => {
         return respond(
           (async () => {
             const cfg = msg.data || {};
-            await setFabConfig({ enabled: !!cfg.enabled });
+            await setFabConfig({
+              enabled: typeof cfg.enabled === 'boolean' ? cfg.enabled : undefined,
+              side: cfg.side,
+              top: cfg.top,
+            });
             return await getFabConfig();
           })()
         );

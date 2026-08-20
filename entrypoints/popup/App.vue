@@ -248,9 +248,9 @@ onUnmounted(() => {
     <div class="fab-row">
       <label class="fab-label">
         <input type="checkbox" :checked="fabConfig.enabled" @change="onToggleFab(($event.target as HTMLInputElement).checked)" />
-        <span>划选悬浮按钮（+）</span>
+        <span>网页悬浮快速记录</span>
       </label>
-      <span class="fab-tip">关闭后网页选中文字不再显示 + 按钮（右键菜单和快捷键仍可用），刷新页面即生效</span>
+      <span class="fab-tip">开启后页面边缘显示书签形快速记录入口，可拖动并自动吸附到最近的左右边缘；划选后的 + 按钮也会一并启用。关闭后右键菜单和快捷键仍可用，当前网页会即时生效</span>
     </div>
     <div class="fab-row">
       <label class="fab-field">
@@ -343,7 +343,7 @@ onUnmounted(() => {
       <li><strong>批量操作</strong>：列表上方「同步全部」处理所有待同步笔记，「清空全部」清空本地笔记（<strong>不可恢复</strong>，请先确认已同步）。</li>
       <li><strong>标签</strong>：内容中支持 <code>#标签</code>（flomo 自动识别）。</li>
       <li><strong>网页摘抄</strong>：任意网页选中文字，使用右键菜单「发送选中内容到 Flomo 随手记」，或快捷键 <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>（Mac：<kbd>⌥</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>），可在 <code>chrome://extensions/shortcuts</code> 修改。</li>
-      <li><strong>划选悬浮按钮（+）</strong>：网页选中文字时弹出 + 按钮，点击即保存。无需时可在「使用配置」中关闭（<strong>刷新页面后生效</strong>）。</li>
+      <li><strong>网页悬浮快速记录</strong>：默认在任意网页右侧显示图标，点击可直接输入笔记，并选择「保存」或「同步 ⤴」；支持 <kbd>⌘/Ctrl</kbd>+<kbd>Enter</kbd> 快速同步。网页选中文字时也会出现 + 按钮，点击即可保存摘录。可在「使用配置」中关闭。</li>
       <li><strong>打赏作者</strong>：点击输入框旁「打赏作者 ▼」展开，显示微信 / 支付宝二维码，欢迎鼓励支持。</li>
       <li><strong>状态说明</strong>：列表中每条笔记显示同步状态——「待同步 / 同步中 / 已同步 / 失败」；失败可点单条「同步」重试，悬停查看错误。</li>
     </ol>
